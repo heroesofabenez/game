@@ -23,7 +23,6 @@ final class HOAExtension extends \Nette\DI\CompilerExtension
         return Expect::structure([
             "application" => Expect::structure([
                 "server" => Expect::string(""),
-                "alwaysDrawMaps" => Expect::bool(Helpers::expand("%debugMode%", $params)),
             ])->castTo("array"),
             "userToCharacterMapper" => Expect::type("class")->default(DevelopmentUserToCharacterMapper::class),
         ])->castTo("array");
@@ -80,10 +79,6 @@ final class HOAExtension extends \Nette\DI\CompilerExtension
             ->setType(HeroesofAbenez\Model\Journal::class);
         $builder->addDefinition($this->prefix("model.location"))
             ->setType(HeroesofAbenez\Model\Location::class);
-        $builder->addDefinition($this->prefix("model.map"))
-            ->setType(HeroesofAbenez\Model\Map::class);
-        $builder->addDefinition($this->prefix("model.mapDrawer"))
-            ->setType(HeroesofAbenez\Model\MapDrawer::class);
         $builder->addDefinition($this->prefix("model.permissions"))
             ->setType(HeroesofAbenez\Model\Permissions::class);
         $builder->addDefinition($this->prefix("model.pet"))

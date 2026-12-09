@@ -2,10 +2,27 @@
 {block title}{_"texts.map.travelTitle"}{/block}
 {block content}
     <h1>{_"texts.map.title"}</h1>
-    <img src="{$image|replace,$wwwDir,$basePath}" usemap="#global_map" alt="{_"texts.map.globalMap"}">
-    <map name="global_map">
-        {foreach $areas as $area}
-            <area href="{$area->href}" shape="{$area->shape}" coords="{$area->coords}" title="{$area->title}">
-        {/foreach}
-    </map>
+  <svg width="450" height="350" viewBox="0 0 450 350" style="background: #CCCC99; border: 1px solid #CC6600; font-family: Arial, sans-serif; font-size: 11px; max-width: 100%; height: auto; user-select: none">
+    {foreach $routes as $route}
+      <line x1="{$points[$route->from->id]->posX}" y1="{$points[$route->from->id]->posY}" x2="{$points[$route->to->id]->posX}" y2="{$points[$route->to->id]->posY}" stroke="#3399FF" stroke-width="1.2" />
+    {/foreach}
+    {foreach $points as $point}
+      {if $point->id === $currentStage->area->id}
+        <g>
+          <circle cx="{$point->posX}" cy="{$point->posY}" r="5" fill="#CC0000" />
+          <text x="{$point->posX}" y="{$point->posY + 15}" fill="#CC0000" font-weight="bold" text-anchor="middle">
+            {$point->name}
+          </text>
+        </g>
+      {else}
+        <a n:href="Travel:area $point->id">
+          <circle cx="{$point->posX}" cy="{$point->posY}" r="14" fill="transparent" />
+          <circle cx="{$point->posX}" cy="{$point->posY}" r="4" fill="#336600" />
+          <text x="{$point->posX}" y="{$point->posY + 15}" fill="#333300" font-weight="bold" text-anchor="middle">
+            {$point->name}
+          </text>
+        </a>
+      {/if}
+    {/foreach}
+  </svg>
 {/block}

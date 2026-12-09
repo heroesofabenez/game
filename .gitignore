@@ -3,7 +3,6 @@
 /.idea/
 /api/
 /tests/_temp/
-/www/images/
 /log/
 local.neon
 /vendor/
