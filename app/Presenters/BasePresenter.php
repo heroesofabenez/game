@@ -70,7 +70,7 @@ abstract class BasePresenter extends \Nette\Application\UI\Presenter
                 $this->redirect("Character:create");
                 break; // @phpstan-ignore deadCode.unreachable
             case UserToCharacterMapper::USER_ID_NOT_LOGGED_IN:
-                $this->redirectUrl("http://heroesofabenez.tk/");
+                $this->redirectUrl($this->sr->settings["application"]["loginUrl"]);
                 break; // @phpstan-ignore deadCode.unreachable
         }
         if ($this->user->identity->stage === null) {

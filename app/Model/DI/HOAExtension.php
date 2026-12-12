@@ -22,6 +22,7 @@ final class HOAExtension extends \Nette\DI\CompilerExtension
         return Expect::structure([
             "application" => Expect::structure([
                 "server" => Expect::string(""),
+                "loginUrl" => Expect::type("url")->default("http://heroesofabenez.tk/"),
             ])->castTo("array"),
             "userToCharacterMapper" => Expect::type("class")->default(DevelopmentUserToCharacterMapper::class),
         ])->castTo("array");
