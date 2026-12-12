@@ -53,6 +53,12 @@ abstract class BasePresenter extends \Nette\Application\UI\Presenter
             $this->user->login("");
         }
         $uid = $this->user->id;
+        if ($uid === UserToCharacterMapper::USER_ID_NOT_LOGGED_IN) {
+            $this->redirectUrl($this->sr->settings["application"]["loginUrl"]);
+        }
+        if (!$this instanceof CharacterPresenter && $uid === UserToCharacterMapper::USER_ID_NO_CHARACTER) {
+            $this->redirect("Character:create");
+        }
         if ($this instanceof CharacterPresenter && $uid === UserToCharacterMapper::USER_ID_NO_CHARACTER) {
             return;
         }
@@ -64,14 +70,6 @@ abstract class BasePresenter extends \Nette\Application\UI\Presenter
         }
         if ($this instanceof IntroPresenter && $this->user->identity->stage === null) {
             return;
-        }
-        switch ($uid) {
-            case UserToCharacterMapper::USER_ID_NO_CHARACTER:
-                $this->redirect("Character:create");
-                break; // @phpstan-ignore deadCode.unreachable
-            case UserToCharacterMapper::USER_ID_NOT_LOGGED_IN:
-                $this->redirectUrl($this->sr->settings["application"]["loginUrl"]);
-                break; // @phpstan-ignore deadCode.unreachable
         }
         if ($this->user->identity->stage === null) {
             $this->redirect("Intro:default");
