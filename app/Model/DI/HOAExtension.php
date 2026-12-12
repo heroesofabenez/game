@@ -19,7 +19,6 @@ final class HOAExtension extends \Nette\DI\CompilerExtension
 {
     public function getConfigSchema(): \Nette\Schema\Schema
     {
-        $params = $this->getContainerBuilder()->parameters;
         return Expect::structure([
             "application" => Expect::structure([
                 "server" => Expect::string(""),
